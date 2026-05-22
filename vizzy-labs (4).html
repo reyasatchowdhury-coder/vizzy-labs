@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vizzy Labs — AI Video Ad Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--acc:#7c6dfa;--acc2:#fa6d9a;--acc3:#6dfacc;--bg:#0a0a0f;--bg2:#12121a;--card:#13131e;--bd:#ffffff12;--bd2:#ffffff22;--tx:#f0f0ff;--tx2:#8888aa;--tx3:#444466;--r:14px}
+body{background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:2rem 1.5rem 5rem}
+.hdr{display:flex;align-items:center;gap:10px;margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--bd)}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:#fff;flex-shrink:0}
+.logo-txt{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.5px}
+.logo-txt span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.proxy-bar{display:flex;align-items:center;gap:7px;margin-left:auto}
+.pdot{width:8px;height:8px;border-radius:50%;background:var(--tx3);flex-shrink:0;transition:all .3s}
+.pdot.ok{background:var(--acc3);box-shadow:0 0 8px var(--acc3)}
+.pdot.bad{background:var(--acc2)}
+.plbl{font-size:11px;color:var(--tx3);font-weight:500}
+.steps{display:flex;margin-bottom:2.5rem;position:relative}
+.steps::before{content:'';position:absolute;top:14px;left:14px;right:14px;height:1px;background:var(--bd)}
+.sdot{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;position:relative;z-index:1}
+.dot{width:28px;height:28px;border-radius:50%;border:1px solid var(--bd2);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--tx3);transition:all .3s;font-family:'Syne',sans-serif}
+.dot.on{border-color:var(--acc);background:var(--acc);color:#fff;box-shadow:0 0 16px #7c6dfa44}
+.dot.done{border-color:var(--acc3);background:#6dfacc22;color:var(--acc3)}
+.slbl{font-size:11px;color:var(--tx3);text-align:center;font-weight:500}
+.slbl.on{color:var(--tx2)}
+.sec{display:none}.sec.on{display:block}
+.sh{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;letter-spacing:-.5px;margin-bottom:.4rem}
+.ss{color:var(--tx2);font-size:14px;margin-bottom:1.75rem;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:1.5rem;margin-bottom:1rem}
+.ct{font-family:'Syne',sans-serif;font-size:12px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.875rem}
+textarea,select,input[type=password]{width:100%;background:var(--bg2);border:1px solid var(--bd);border-radius:9px;color:var(--tx);font-family:'DM Sans',sans-serif;font-size:14px;padding:.75rem .9rem;outline:none;resize:none;transition:border-color .2s}
+textarea:focus,select:focus,input:focus{border-color:#7c6dfa88}
+textarea{min-height:90px;line-height:1.6}
+select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%236666aa' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center}
+::placeholder{color:var(--tx3)}
+.pills{display:flex;gap:7px;flex-wrap:wrap}
+.pill{padding:6px 16px;border-radius:99px;border:1px solid var(--bd2);font-size:13px;font-weight:500;color:var(--tx2);cursor:pointer;transition:all .2s;background:transparent;font-family:'DM Sans',sans-serif}
+.pill:hover{border-color:var(--acc)66;color:var(--tx)}
+.pill.on{background:#7c6dfa18;border-color:var(--acc);color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:10px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;border:none;letter-spacing:.02em}
+.bp{background:linear-gradient(135deg,var(--acc),#5a4de8);color:#fff;box-shadow:0 4px 20px #7c6dfa30}
+.bp:hover{transform:translateY(-1px)}
+.bg{background:transparent;border:1px solid var(--bd2);color:var(--tx2)}
+.bg:hover{border-color:var(--bd);color:var(--tx)}
+.bt{background:#6dfacc18;border:1px solid #6dfacc44;color:var(--acc3)}
+.brow{display:flex;gap:9px;flex-wrap:wrap;margin-top:1.25rem}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:500}
+.bp2{background:#7c6dfa18;color:var(--acc);border:1px solid #7c6dfa33}
+.bpk{background:#fa6d9a18;color:var(--acc2);border:1px solid #fa6d9a33}
+.btl{background:#6dfacc18;color:var(--acc3);border:1px solid #6dfacc33}
+.bgr{background:#ffffff08;color:var(--tx2);border:1px solid var(--bd)}
+.spin{width:38px;height:38px;border:2px solid var(--bd2);border-top-color:var(--acc);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 1.5rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ptrack{height:3px;background:var(--bd);border-radius:99px;overflow:hidden;margin:1.25rem 0}
+.pfill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width .6s ease;width:0%}
+.lcard{text-align:center;padding:3rem 2rem}
+.hitem{display:flex;gap:10px;align-items:flex-start;padding:.75rem 0;border-bottom:1px solid var(--bd)}
+.hitem:last-child{border-bottom:none}
+.sc{background:var(--bg2);border:1px solid var(--bd);border-radius:11px;padding:1.25rem;margin-bottom:.9rem;cursor:pointer;transition:all .2s}
+.sc:hover{border-color:var(--bd2)}.sc.sel{border-color:var(--acc);background:#7c6dfa08}
+.sbody{font-size:12px;color:var(--tx2);line-height:1.7;white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:7px;padding:.875rem;margin-top:.75rem;font-family:monospace}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:.875rem}
+.si{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:.75rem .9rem}
+.sl{font-size:11px;color:var(--tx3);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.sv{font-size:13px;color:var(--tx);font-weight:500}
+.vwrap{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-bottom:1rem;aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;max-height:440px}
+video{width:100%;height:100%;object-fit:contain;background:#000}
+.vph{text-align:center;color:var(--tx3);padding:2rem;font-size:14px}
+.err{background:#fa4a4a0d;border:1px solid #fa4a4a33;border-radius:9px;padding:.75rem .9rem;color:#fa9999;font-size:13px;margin-top:.875rem;display:none}
+.notice{background:#7c6dfa0d;border:1px solid #7c6dfa22;border-radius:9px;padding:.75rem 1rem;font-size:13px;color:var(--tx2);margin-bottom:1rem;line-height:1.6}
+@keyframes fu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fu .4s ease forwards}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="logo">VL</div>
+    <div class="logo-txt">Vizzy <span>Labs</span></div>
+    <div class="proxy-bar">
+      <div class="pdot" id="pdot"></div>
+      <span class="plbl" id="plbl">Checking...</span>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="sdot"><div class="dot on" id="d1">1</div><div class="slbl on" id="l1">Product</div></div>
+    <div class="sdot"><div class="dot" id="d2">2</div><div class="slbl" id="l2">Script</div></div>
+    <div class="sdot"><div class="dot" id="d3">3</div><div class="slbl" id="l3">Video</div></div>
+    <div class="sdot"><div class="dot" id="d4">4</div><div class="slbl" id="l4">Export</div></div>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="sec on" id="s1">
+    <div class="sh">Describe your product</div>
+    <div class="ss">Paste a URL or write a description — Vizzy Labs generates your script and video.</div>
+    <div class="card">
+      <div class="ct">Product</div>
+      <textarea id="pinput" rows="3" placeholder="e.g. Whey protein supplement for bodybuilders — high protein, great taste, $49"></textarea>
+    </div>
+    <div class="card">
+      <div class="ct">Platform</div>
+      <div class="pills">
+        <button class="pill on" data-p="TikTok">TikTok</button>
+        <button class="pill" data-p="Instagram Reels">Instagram Reels</button>
+        <button class="pill" data-p="YouTube Shorts">YouTube Shorts</button>
+        <button class="pill" data-p="Facebook">Facebook</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Objective</div>
+      <select id="obj">
+        <option>Drive purchases</option>
+        <option>Build brand awareness</option>
+        <option>Generate leads</option>
+        <option>App installs</option>
+        <option>Retarget warm audiences</option>
+      </select>
+    </div>
+    <div class="card">
+      <div class="ct">Atlas Cloud API Key</div>
+      <div class="notice">Entered once per session — stored in memory only, never sent anywhere except Atlas Cloud.</div>
+      <input type="password" id="atlaskey" placeholder="apikey-xxxxxxxxxxxxxxxxxxxxxxxx" autocomplete="off"/>
+    </div>
+    <div class="err" id="e1"></div>
+    <div class="brow"><button class="btn bp" id="bgs">&#10024; Generate scripts</button></div>
+  </div>
+
+  <!-- Loading -->
+  <div class="sec" id="s1b">
+    <div class="card lcard">
+      <div class="spin"></div>
+      <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:.4rem" id="slmsg">Analyzing your product...</div>
+      <div class="ptrack"><div class="pfill" id="slprog"></div></div>
+      <div style="font-size:13px;color:var(--tx3)" id="slsub">Building your creative brief</div>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="sec" id="s2">
+    <div class="sh fu">Choose your script</div>
+    <div class="ss fu">Pick the variation that fits your brand — then generate the video.</div>
+    <div class="card fu"><div class="ct">Scroll-stopping hooks</div><div id="hlist"></div></div>
+    <div id="slist" class="fu"></div>
+    <div class="card fu"><div class="ct">Production specs</div><div class="sgrid" id="sgrid"></div></div>
+    <div class="err" id="e2"></div>
+    <div class="brow fu">
+      <button class="btn bp" id="bgv">&#9654; Generate video</button>
+      <button class="btn bg" id="bb1">&#8592; Back</button>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="sec" id="s3">
+    <div class="sh fu">Generating your video</div>
+    <div class="ss fu">Seedance 2.0 is rendering your ad — usually 60–120 seconds.</div>
+    <div class="card lcard fu">
+      <div class="spin" style="border-top-color:var(--acc2)"></div>
+      <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:.4rem" id="vlmsg">Submitting to video engine...</div>
+      <div class="ptrack"><div class="pfill" id="vlprog" style="background:linear-gradient(90deg,var(--acc2),var(--acc))"></div></div>
+      <div style="font-size:13px;color:var(--tx3);margin-bottom:.4rem" id="vlsub">Powered by Atlas Cloud / Seedance 2.0</div>
+      <div style="font-size:12px;color:var(--tx3)" id="velap"></div>
+    </div>
+    <div class="err" id="e3"></div>
+    <div class="brow fu"><button class="btn bg" id="bb2">&#8592; Change script</button></div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="sec" id="s4">
+    <div class="sh fu">Your video is ready! &#127881;</div>
+    <div class="ss fu">Download and publish your ad.</div>
+    <div class="vwrap fu">
+      <div class="vph" id="vph"><div style="font-size:48px;opacity:.2;margin-bottom:1rem">&#9654;</div>Video will appear here</div>
+      <video id="vplayer" controls style="display:none"></video>
+    </div>
+    <div class="card fu" id="rinfo"></div>
+    <div class="brow fu">
+      <button class="btn bt" id="bdl" style="display:none">&#11015; Download video</button>
+      <button class="btn bg" id="bcopy">&#128203; Copy brief</button>
+      <button class="btn bg" id="brst">Start over</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PROXY = 'https://vizzy-proxy-production.up.railway.app';
+const ATLAS = 'https://api.atlascloud.ai';
+let P = { platform:'TikTok', brief:null, sel:0, pollT:null, t0:null, atlasKey:'' };
+
+// Health check
+(async()=>{
+  const dot=document.getElementById('pdot'),lbl=document.getElementById('plbl');
+  try{
+    const r=await fetch(`${PROXY}/health`,{signal:AbortSignal.timeout(8000)});
+    const d=await r.json();
+    if(d.ok){ dot.className='pdot ok'; lbl.textContent='Ready ✓'; lbl.style.color='var(--acc3)'; }
+  }catch(e){ dot.className='pdot bad'; lbl.textContent='Check connection'; lbl.style.color='var(--acc2)'; }
+})();
+
+function step(n){
+  ['s1','s1b','s2','s3','s4'].forEach(id=>document.getElementById(id).classList.remove('on'));
+  document.getElementById('s'+n).classList.add('on');
+  const real=n==='1b'?1:+n;
+  for(let i=1;i<=4;i++){
+    document.getElementById('d'+i).className='dot'+(i<real?' done':i==real?' on':'');
+    document.getElementById('l'+i).className='slbl'+(i==real?' on':'');
+  }
+}
+
+document.querySelectorAll('.pill').forEach(p=>p.addEventListener('click',()=>{
+  document.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));
+  p.classList.add('on'); P.platform=p.dataset.p;
+}));
+
+// Step 1 — generate script via proxy
+document.getElementById('bgs').addEventListener('click', async()=>{
+  const prod=document.getElementById('pinput').value.trim();
+  if(!prod){ showErr('e1','Please describe your product first.'); return; }
+  P.atlasKey = document.getElementById('atlaskey').value.trim();
+  hideErr('e1'); step('1b');
+  const msgs=[
+    ['Analyzing your product...','Extracting key benefits'],
+    ['Crafting hooks...','Writing attention-grabbing openers'],
+    ['Writing script variations...','Tailoring for '+P.platform],
+    ['Building brief...','Almost done...'],
+  ];
+  let idx=0;
+  const mEl=document.getElementById('slmsg'),sEl=document.getElementById('slsub'),pg=document.getElementById('slprog');
+  const tk=setInterval(()=>{ idx=Math.min(idx+1,3); mEl.textContent=msgs[idx][0]; sEl.textContent=msgs[idx][1]; pg.style.width=((idx+1)/4*80)+'%'; },1800);
+  try{
+    const res=await fetch(`${PROXY}/generate-script`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({product:prod,platform:P.platform,objective:document.getElementById('obj').value})
+    });
+    clearInterval(tk); pg.style.width='100%';
+    if(!res.ok){ const e=await res.json().catch(()=>({})); throw new Error(e.detail||'Error '+res.status); }
+    const data=await res.json();
+    P.brief=data.brief; render(); step(2);
+  }catch(e){ clearInterval(tk); showErr('e1','Script generation failed: '+e.message); step(1); }
+});
+
+function render(){
+  const b=P.brief,hc=['bp2','bpk','btl'];
+  document.getElementById('hlist').innerHTML=(b.hooks||[]).map((h,i)=>`
+    <div class="hitem">
+      <span class="badge ${hc[i%3]}" style="font-size:10px;white-space:nowrap;flex-shrink:0;margin-top:2px">${h.style}</span>
+      <span style="font-size:14px;color:var(--tx)">"${h.text}"</span>
+    </div>`).join('');
+  document.getElementById('slist').innerHTML=(b.scripts||[]).map((s,i)=>`
+    <div class="sc ${i===0?'sel':''}" id="sc${i}" onclick="selS(${i})">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:.5rem">
+        <div>
+          <span style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700">${s.variation}</span>
+          <div style="font-size:11px;color:var(--tx3);margin-top:2px">${s.angle} &middot; ${s.duration}</div>
+        </div>
+        <span class="badge ${i===0?'bp2':'bgr'}">${s.tone}</span>
+      </div>
+      <div class="sbody">${s.script}</div>
+      <div style="display:flex;align-items:center;gap:5px;margin-top:.6rem;font-size:12px;color:var(--acc3)">&#8594; CTA: ${s.cta}</div>
+    </div>`).join('');
+  document.getElementById('sgrid').innerHTML=[
+    {l:'Avatar style',v:b.avatar_style},{l:'Music mood',v:b.music_mood},
+    {l:'Captions',v:b.caption_style},{l:'Best post time',v:b.best_posting_time}
+  ].map(x=>`<div class="si"><div class="sl">${x.l}</div><div class="sv">${x.v||'—'}</div></div>`).join('');
+}
+
+window.selS=function(i){
+  document.querySelectorAll('.sc').forEach((c,j)=>c.classList.toggle('sel',j===i));
+  P.sel=i;
+};
+
+document.getElementById('bb1').addEventListener('click',()=>step(1));
+document.getElementById('bb2').addEventListener('click',()=>{ if(P.pollT)clearInterval(P.pollT); step(2); });
+
+// Step 2 — generate video DIRECTLY via Atlas Cloud (bypasses proxy)
+document.getElementById('bgv').addEventListener('click', async()=>{
+  if(!P.brief) return;
+  if(!P.atlasKey){ showErr('e2','Please enter your Atlas Cloud API key on step 1.'); return; }
+  hideErr('e2'); step(3);
+  const sc=P.brief.scripts[P.sel];
+  const mEl=document.getElementById('vlmsg'),sEl=document.getElementById('vlsub');
+  const pg=document.getElementById('vlprog'),eEl=document.getElementById('velap');
+  document.getElementById('e3').style.display='none';
+  P.t0=Date.now();
+  const eT=setInterval(()=>{ const s=Math.round((Date.now()-P.t0)/1000); eEl.textContent=`Elapsed: ${s}s`; pg.style.width=Math.min(88,s/120*88)+'%'; },1000);
+
+  const aspect=['TikTok','Instagram Reels','YouTube Shorts'].includes(P.platform)?'9:16':'16:9';
+
+  // Submit directly to Atlas Cloud
+  let jobId, pollUrl;
+  try{
+    const res=await fetch(`${ATLAS}/api/v1/model/generateImage`,{
+      method:'POST',
+      headers:{'Authorization':'Bearer '+P.atlasKey,'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'bytedance/seedance-2.0/text-to-video',
+        prompt:sc.video_prompt,
+        duration:5, resolution:'720p', aspect_ratio:aspect
+      })
+    });
+    const raw=await res.text();
+    console.log('Atlas submit response:', raw);
+    const d=JSON.parse(raw);
+    const data=d.data||{};
+    jobId=data.id||d.id||d.request_id;
+    pollUrl=data.get||d.get;
+    if(!jobId&&!pollUrl) throw new Error('No job ID from Atlas: '+raw);
+    mEl.textContent='Rendering your video...';
+    sEl.textContent='Job: '+(jobId||'').slice(0,16)+'...';
+  }catch(e){
+    clearInterval(eT);
+    document.getElementById('e3').textContent='Submit failed: '+e.message;
+    document.getElementById('e3').style.display='block';
+    mEl.textContent='Submission failed'; return;
+  }
+
+  // Poll Atlas Cloud directly using the get URL
+  let attempts=0;
+  P.pollT=setInterval(async()=>{
+    attempts++;
+    try{
+      const url=pollUrl||`${ATLAS}/api/v1/model/prediction/${jobId}`;
+      const r=await fetch(url,{headers:{'Authorization':'Bearer '+P.atlasKey}});
+      const raw=await r.text();
+      console.log('Poll response:', raw);
+      const d=JSON.parse(raw);
+      const data=d.data||d;
+      const st=(data.status||'processing').toLowerCase();
+      console.log('Status:', st);
+      if(['success','succeeded','completed','done'].includes(st)){
+        clearInterval(P.pollT); clearInterval(eT); pg.style.width='100%';
+        // Extract video URL
+        const outputs=data.outputs||d.outputs;
+        let videoUrl=null;
+        if(outputs){
+          if(Array.isArray(outputs)&&outputs.length>0) videoUrl=outputs[0];
+          else if(typeof outputs==='object') videoUrl=outputs.url||outputs.video;
+        }
+        if(!videoUrl) videoUrl=data.url||d.url;
+        showResult(videoUrl);
+      } else if(['failed','error','cancelled'].includes(st)){
+        clearInterval(P.pollT); clearInterval(eT);
+        document.getElementById('e3').textContent='Video generation failed. Please try again.';
+        document.getElementById('e3').style.display='block';
+      } else if(attempts>180){
+        clearInterval(P.pollT); clearInterval(eT);
+        document.getElementById('e3').textContent='Timed out after 6 minutes. Please try again.';
+        document.getElementById('e3').style.display='block';
+      }
+    }catch(_){}
+  },2000);
+});
+
+function showResult(url){
+  step(4);
+  const pl=document.getElementById('vplayer'),ph=document.getElementById('vph'),dl=document.getElementById('bdl');
+  if(url){
+    pl.src=url; pl.style.display='block'; ph.style.display='none'; dl.style.display='inline-flex';
+    dl.onclick=()=>{ const a=document.createElement('a'); a.href=url; a.download='vizzy-labs-ad.mp4'; a.click(); };
+  } else {
+    ph.innerHTML='<div style="color:var(--acc3);font-size:14px;padding:1rem">Video ready! Check your Atlas Cloud dashboard for the output.</div>';
+  }
+  const b=P.brief,s=b.scripts[P.sel];
+  document.getElementById('rinfo').innerHTML=`
+    <div class="ct">Ad details</div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:.875rem">
+      <span class="badge bp2">${P.platform}</span><span class="badge bpk">${s.variation}</span>
+      <span class="badge btl">${s.tone}</span><span class="badge bgr">${s.duration}</span>
+    </div>
+    <div style="font-size:13px;color:var(--tx2);line-height:1.6">${b.product_summary}</div>`;
+}
+
+document.getElementById('bcopy').addEventListener('click',()=>{
+  if(!P.brief) return;
+  navigator.clipboard.writeText(JSON.stringify(P.brief,null,2)).then(()=>{
+    const b=document.getElementById('bcopy'),o=b.innerHTML;
+    b.textContent='✓ Copied!'; setTimeout(()=>{ b.innerHTML=o; },2000);
+  });
+});
+
+document.getElementById('brst').addEventListener('click',()=>{
+  if(P.pollT)clearInterval(P.pollT);
+  P={platform:P.platform,brief:null,sel:0,pollT:null,t0:null,atlasKey:P.atlasKey};
+  document.getElementById('pinput').value=''; step(1);
+});
+
+function showErr(id,msg){ const e=document.getElementById(id); e.textContent=msg; e.style.display='block'; }
+function hideErr(id){ document.getElementById(id).style.display='none'; }
+</script>
+</body>
+</html>
